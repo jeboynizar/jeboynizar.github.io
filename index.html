@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nizar Oubihi Portfolio</title>
+<meta name="description" content="Portfolio van Nizar Oubihi, student Software Developer niveau 4 aan Summa College Eindhoven. Backend en frontend: C#/.NET, Node.js, Next.js, Laravel. Zoekt stage januari tot juni 2027.">
+<meta name="author" content="Nizar Oubihi">
+<meta property="og:title" content="Nizar Oubihi | Software Developer portfolio">
+<meta property="og:description" content="Student Software Developer uit Weert. Projecten, skills en contact.">
+<meta property="og:image" content="foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: zelfverzekerd, helder, student die echt bouwt
+   IDEA: de portfolio gedraagt zich als een code-editor met open bestanden
+   PICTURE: groot editorvenster met Nizar als object in code
+   COLOUR and TYPE: wit + diep inkt, koraal accent, teal support; Space Grotesk + Inter + JetBrains Mono
+   LAYOUT: donkere hero-band met editor, daarna projecten-grid, eigen werk, skills, opleiding, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#12151b,#e9edf2);--mut:light-dark(#5a6170,#9aa3b2);--line:light-dark(#e4e7ec,#232833);--card:light-dark(#f6f7f9,#161a22);--hero:#0e1116;--acc:#ff5a36;--sup:#1fa39a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:24px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#e9edf2;border-bottom:1px solid #232833}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk";font-size:18px;margin-right:auto}
+nav b span{color:var(--acc)}
+nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.85}nav a:hover{opacity:1;color:var(--acc)}
+</style>
+<nav><div class="wrap"><b>nizar<span>.</span>dev</b><a href="#over-mij">Over mij</a><a href="#projecten">Projecten</a><a href="#eigen-werk">Eigen werk</a><a href="#skills">Skills</a><a href="#opleiding">Opleiding</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:var(--hero);color:#e9edf2}
+.hero h1{font-size:clamp(40px,7vw,72px)}
+.hero h1 span{color:var(--acc)}
+.lead{font-size:18px;color:#b7c0ce;max-width:62ch;margin:16px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--acc);color:#fff}
+.btn.alt{background:transparent;border:1.5px solid #3a4150;color:#e9edf2}
+.ed{background:#161a22;border:1px solid #2a303c;border-radius:14px;box-shadow:0 30px 60px -20px #000c;overflow:hidden}
+.tabs{display:flex;gap:2px;background:#11151b;padding:10px 12px 0;overflow-x:auto}
+.tabs i{width:12px;height:12px;border-radius:50%;background:#ff5f57;margin:4px 6px 0 0;flex:none}.tabs i+i{background:#febc2e}.tabs i+i+i{background:#28c840;margin-right:14px}
+.tabs span{font:13px "JetBrains Mono",monospace;padding:7px 14px;border-radius:8px 8px 0 0;color:#8b94a5;white-space:nowrap}
+.tabs span.on{background:#161a22;color:#e9edf2;border-top:2px solid var(--acc)}
+.code{display:grid;grid-template-columns:auto minmax(0,1fr);font:15px/1.75 "JetBrains Mono",monospace;padding:18px 0;overflow-x:auto}
+.code ol{margin:0;padding:0 14px 0 18px;color:#4a5263;text-align:right;list-style:none;counter-reset:l}
+.code ol li::before{counter-increment:l;content:counter(l)}
+.code pre{margin:0;padding-right:20px;white-space:pre}
+.k{color:#ff7a5c}.s{color:#7fd8c9}.p{color:#c3a6ff}.c{color:#5d6678}
+.cur{display:inline-block;width:9px;height:1.1em;background:var(--acc);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(max-width:600px){.code{font-size:13px}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>Nizar Oubihi<span>.</span></h1>
+  <p class="lead">Student Software Developer (niveau 4) aan Summa College Eindhoven. Ik bouw zowel frontend als backend: webapps met Laravel, ASP.NET Core en Node.js, desktop- en consoleprogramma's in C# en hardwareprojecten met Arduino. Daarnaast werk ik aan mijn eigen chatbotbedrijf Xerova en maak een Roblox-game met zelfgemaakte 3D-modellen. Ik zoek een stageplek van januari tot en met juni 2027.</p>
+  <div class="btns"><a class="btn" href="https://github.com/jeboynizar">GitHub: jeboynizar</a><a class="btn alt" href="#contact">Contact</a></div>
+  <div class="ed" aria-label="Codevenster met een korte introductie">
+    <div class="tabs"><i></i><i></i><i></i><span class="on">nizar.js</span><span>projecten.blade.php</span><span>Wordle.cs</span></div>
+    <div class="code"><ol><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><pre><span class="k">const</span> nizar = {
+  rol: <span class="s">"Software Developer i.o."</span>,
+  opleiding: <span class="s">"Summa College Eindhoven, niveau 4"</span>,
+  backend: [<span class="s">"C# / .NET"</span>, <span class="s">"Node.js"</span>, <span class="s">"Laravel"</span>, <span class="s">"SQL"</span>],
+  frontend: [<span class="s">"HTML/CSS"</span>, <span class="s">"React"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Bootstrap"</span>],
+  bedrijf: <span class="s">"Xerova"</span>, <span class="c">// chatbots op maat</span>
+  game: <span class="s">"Genenjacht"</span>,  <span class="c">// Roblox + Blender</span>
+  stage: { periode: <span class="s">"jan – jun 2027"</span>, uren: <span class="p">700</span> },
+};
+
+nizar.<span class="p">zoekStage</span>(); <span class="cur"></span></pre></div>
+  </div>
+</div></header>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.repo{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:transform .15s,border-color .15s}
+.repo:hover{transform:translateY(-3px);border-color:var(--acc)}
+.repo h3{font-size:19px;overflow-wrap:anywhere}
+.repo p{margin:0;color:var(--mut);flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.go{font-weight:600;color:var(--acc);font-size:15px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+</style>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.ph{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(150deg,var(--acc),#c73a1c);display:grid;place-items:center;color:#fff;font:700 72px "Space Grotesk",sans-serif;overflow:hidden;box-shadow:12px 12px 0 var(--sup)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.about p{margin:0 0 14px;max-width:66ch;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px;color:var(--mut)}
+.facts b{color:var(--ink)}
+@media(max-width:600px){.about{grid-template-columns:1fr}.ph{max-width:240px}}
+</style>
+<section class="band" id="over-mij"><div class="wrap about">
+  <div class="ph" id="foto" ><img src="foto.jpg" alt="Foto van Nizar Oubihi" width="640" height="800"></div>
+  <div>
+    <h2>Over mij</h2>
+    <p>Hoi, ik ben Nizar en ik woon in Weert. Sinds september 2024 volg ik, inmiddels in mijn 3e jaar, de opleiding Software Developer op niveau 4 aan Summa College in Eindhoven. Wat me het meest trekt aan programmeren is dat je een idee echt kunt laten werken: van een simpele Wordle-game in C# tot complete webapps met Laravel en ASP.NET Core.</p>
+    <p>Naast school bouw ik aan mijn eigen bedrijf Xerova, waarmee ik chatbots voor bedrijven maak. In mijn vrije tijd werk ik aan Genenjacht, een Roblox-game waarvoor ik alle monsters zelf in Blender ontwerp. Daarnaast verdiep ik me in cybersecurity, zoals Linux, netwerken en het beveiligen van webapplicaties. En als ik niet achter mijn laptop zit, sta ik op het voetbalveld: voetballen houdt me fit en leert me samenwerken in een team.</p>
+    <p>Naast mijn studie werk ik bij een OK tankstation in Roermond. Daar heb ik geleerd om zelfstandig te werken, klanten goed te helpen en verantwoordelijkheid te nemen. Voor mijn stage zoek ik een team waar ik veel kan leren en echt kan meebouwen aan projecten.</p>
+    <div class="facts"><span><b>Opleiding:</b> Software Developer, niveau 4</span><span><b>Leerjaar:</b> 3e jaar (gestart sept 2024)</span><span><b>Woonplaats:</b> Weert</span><span><b>School:</b> Summa College Eindhoven</span><span><b>Stage:</b> jan – jun 2027</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="projecten"><div class="wrap">
+  <h2>Projecten op GitHub</h2>
+  <div class="filters" id="f"></div>
+  <div class="grid" id="repos"></div>
+  <p class="note">Alle repositories van <a href="https://github.com/jeboynizar">github.com/jeboynizar</a>, laatst bijgewerkt december 2026.</p>
+</div></section>
+
+<style>
+.own{background:var(--card);border-block:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{padding:24px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.card h3{font-size:22px;margin:12px 0 8px}
+.card p{margin:0;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;background:color-mix(in srgb,var(--sup) 16%,transparent);color:var(--sup)}
+.tag.a{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+</style>
+<section class="band own" id="eigen-werk"><div class="wrap">
+  <h2>Eigen werk</h2>
+  <div class="cards">
+    <article class="card"><span class="tag a">Eigen bedrijf</span><h3>Xerova</h3><p>Mijn eigen bedrijf waarin ik chatbots voor klanten ontwikkel. Ik werk zelf aan het product, de techniek en de klantkant.</p></article>
+    <article class="card"><span class="tag a">Eigen project · 2026</span><h3>Deeptone</h3><p>Een AI-webapp die met de OpenAI API de onderliggende toon en subtekst van berichten analyseert. Gebouwd met Next.js, React en TypeScript, met inloggen via Clerk, betalingen via Stripe en installeerbaar als PWA.</p><p style="margin-top:14px"><a class="go" href="https://github.com/jeboynizar/deeptone">Bekijk op GitHub →</a></p></article>
+    <article class="card"><span class="tag a">Game in ontwikkeling</span><h3>Genenjacht</h3><p>Een Roblox-game waarin spelers monsters verzamelen via genen, ruilen en trainen, en eindbazen verslaan. Alle monster- en baasmodellen ontwerp ik zelf in Blender.</p></article>
+    <article class="card"><span class="tag">Schoolproject · team van 3 · 2026</span><h3>Tekenende robotarm</h3><p>Een robotarm die je via je telefoon bestuurt: je tekent iets op het scherm en de arm tekent het echt na op papier. Gebouwd met Arduino en C#. We mochten zelf een project kiezen en kwamen met z'n drieën op dit idee.</p><p style="margin-top:14px"><a class="go" href="https://github.com/Merijn23232323/robot-arm">Bekijk op GitHub →</a></p></article>
+    <article class="card"><span class="tag">Webapp</span><h3>ASP.NET Core-app</h3><p>Een eigen webapplicatie in C# en ASP.NET Core, die ik ook gebruik om te oefenen met applicatiebeveiliging.</p></article>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:8px;border:1px solid var(--line);font-size:15px}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="sk">
+    <div><h3>Backend</h3><div class="chips"><span>PHP</span><span>Laravel</span><span>Blade</span><span>C#</span><span>ASP.NET Core</span><span>Node.js</span><span>Next.js</span><span>REST API's</span><span>OpenAI API</span><span>Stripe</span><span>SQL</span><span>CRUD</span></div></div>
+    <div><h3>Frontend</h3><div class="chips"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>JavaScript</span><span>TypeScript</span><span>React</span></div></div>
+    <div><h3>Tools en overig</h3><div class="chips"><span>Git en GitHub</span><span>Arduino</span><span>Roblox Studio</span><span>Blender</span><span>Chatbots</span></div></div>
+    <div><h3>Aan het leren</h3><div class="chips"><span>Cybersecurity</span><span>Linux en netwerken</span><span>Pentesten</span><span>AppSec</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);max-width:760px}
+.tl li{position:relative;padding:0 0 28px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--bg)}
+.tl .when{font:600 14px "JetBrains Mono",monospace;color:var(--acc);white-space:nowrap}
+.tl h3{font-size:20px;margin:4px 0 6px}
+.tl p{margin:0;color:var(--mut)}
+</style>
+<section class="band" id="opleiding" style="padding-top:0"><div class="wrap">
+  <h2>Opleiding en ervaring</h2>
+  <ol class="tl">
+    <li><span class="when">jan – jun 2027</span><h3>Stage gezocht</h3><p>Ik zoek een stageplek als software developer voor 700 uur. Ik sta open voor backend, frontend, full-stack, .NET, Node.js, embedded (Arduino) of security: ik wil breed leren en meebouwen aan echte projecten.</p></li>
+    <li><span class="when">sep 2024 – nu</span><h3>Software Developer, niveau 4 (3e jaar)</h3><p>Summa College, Eindhoven.</p></li>
+    <li><span class="when">Nu</span><h3>Oprichter, Xerova</h3><p>Chatbots ontwikkelen voor bedrijven.</p></li>
+    <li><span class="when">2025 – nu</span><h3>Medewerker, OK tankstation Roermond</h3><p>Klanten helpen aan de kassa, broodjes maken, de LPG controleren en de winkel netjes houden.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.ct{background:var(--hero);color:#e9edf2;text-align:center}
+.ct h2{font-size:clamp(32px,5vw,52px)}
+.ct p{color:#b7c0ce;max-width:56ch;margin:0 auto 28px}
+.ct .btns{justify-content:center;margin:0}
+footer{background:var(--hero);color:#6b7486;font-size:13px;text-align:center;padding:20px;border-top:1px solid #232833}
+</style>
+<section class="band ct" id="contact"><div class="wrap">
+  <h2>Op zoek naar een stagiair<span style="color:var(--acc)">?</span></h2>
+  <p>Ik ben beschikbaar van januari tot en met juni 2027. Of het nu om backend, frontend of iets heel anders gaat: op GitHub kun je zelf zien hoe ik code schrijf.</p>
+  <div class="btns"><a class="btn" href="mailto:Nizaroubihi88@gmail.com">Nizaroubihi88@gmail.com</a><a class="btn alt" href="tel:+31614118732">06 14118732</a><a class="btn alt" href="https://github.com/jeboynizar">github.com/jeboynizar</a></div>
+</div></section>
+<footer>© 2026 Nizar Oubihi</footer>
+
+<script>
+{
+const C={TypeScript:"#3178c6",HTML:"#e34c26",Blade:"#f7523f","C#":"#178600",Laravel:"#ff2d20"};
+const R=[
+ ["deeptone","AI-webapp die de toon en subtekst van berichten analyseert. Next.js, React, OpenAI API, Clerk en Stripe.","TypeScript","2026-12-07"],
+ ["wordleProject","Mijn eigen versie van het woordspel Wordle, gebouwd in C#.","C#","2025-09-29"],
+ ["laravel_projecten","Verzameling van alle Laravel-projecten die ik tijdens mijn opleiding heb gemaakt.","Laravel","2025-09-15"],
+ ["passing_data_to_views","Autoshowroom in Laravel: data van de controller doorgeven aan Blade-views.","Blade","2025-09-30"],
+ ["Maken-van-een-CRUD-nieuwe-database-","CRUD-applicatie in Laravel met een nieuwe database: aanmaken, lezen, wijzigen en verwijderen.","Blade","2025-09-23"],
+ ["resource_routes","Oefenproject met Laravel resource routes en Blade-templates.","Blade","2025-09-23"],
+ ["bootstrapjes","Responsive pagina's gebouwd met Bootstrap.","HTML","2025-09-30"],
+ ["nizarportfolio","Eerdere versie van mijn portfolio.","HTML","2025-03-12"],
+ ["projecten","Map met schoolprojecten: Eindopdracht periode 2 en Countdown Quiz.","Overig","2025-03-11"],
+ ["EindOpdrP2","Eindopdracht van periode 2 (zip in de repo projecten).","Overig","2025-03-11","projecten/blob/main/EindOpdrP2.zip"],
+ ["countdown quiz","Quiz met aftelklok (zip in de repo projecten).","Overig","2025-03-11","projecten/blob/main/countdown%20quiz.zip"],
+ ["healthcheckapp","Health-check app.","Overig","2025-03-12"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const[y,m]=d.split("-");return["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"][m-1]+" "+y};
+const box=document.getElementById("repos"),f=document.getElementById("f");
+const langs=["Alles",...new Set(R.map(r=>r[2]))];
+function show(l){
+ box.innerHTML=R.filter(r=>l==="Alles"||r[2]===l).map(r=>`<a class="repo" href="https://github.com/jeboynizar/${esc(r[4]||r[0])}"><h3>${esc(r[0].replace(/-+$/,"").replace(/[-_]/g," "))}</h3><p>${esc(r[1])}</p><div class="meta"><span><span class="dot" style="background:${C[r[2]]||"#8b94a5"}"></span>${esc(r[2])}</span><span>bijgewerkt ${fmt(r[3])}</span></div><span class="go">Bekijk op GitHub →</span></a>`).join("");
+ for(const b of f.children)b.setAttribute("aria-pressed",b.textContent===l);
+}
+f.innerHTML=langs.map(l=>`<button type="button">${esc(l)}</button>`).join("");
+f.addEventListener("click",e=>{if(e.target.tagName==="BUTTON")show(e.target.textContent)});
+show("Alles");
+}
+</script>
+</body>
+</html>
